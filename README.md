@@ -8,7 +8,7 @@ Stremio, with addons managed through AIOManager.
 ```text
 styles/
   current/                    Active artwork referenced by my collections
-  my-style/                   Copy of the current personal style
+  my-style/                   Original personal style kept as a backup
 ```
 
 Artwork is organized by category (`thematic`, `discovery`, `streaming`, `decades`) and then by
@@ -22,10 +22,13 @@ The AIOMetadata catalog and collection configurations are not included in this r
 The collection configuration points to the raw GitHub URLs under `styles/current/`, for example:
 
 ```text
-https://raw.githubusercontent.com/freak-n-do/nuvio-collections/main/styles/current/streaming/netflix/focus.gif
+https://raw.githubusercontent.com/freak-n-do/nuvio-collections/main/styles/current/streaming/netflix/focus.webp
 ```
 
-`styles/my-style/` is a separate copy, not a link. To activate a different style, replace the files
+`styles/my-style/` preserves the original files, including GIFs, and is not modified when the active
+style changes. Animated assets in `styles/current/` use WebP; other images retain their formats.
+Artwork is cropped to 16:9 where necessary, except logos, which keep their original dimensions.
+To activate a different style, replace the files
 in `styles/current/` with the selected style while keeping the paths and extensions used by the
 collection configuration. If paths or extensions change, update that configuration too. Clients and
 CDNs may cache images after an update.
